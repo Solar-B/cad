@@ -9,8 +9,8 @@
 // License: MIT
 
 //---------------------------------------------------------------------------------------
-// Version: 28.3
-// last update: 2026.09.19.1
+// Version: 28.4
+// last update: 2026.10.23.0
 //---------------------------------------------------------------------------------------
 include <utils/screws_nuts_washers_params.scad>
 //---------------------------------------------------------------------------------------
@@ -100,9 +100,9 @@ fork_stick_radius = 14.26;// 1 1/8 inch
 //---------------------------------------------------------------------------------------
 castor_angle = 0;
 //---------------------------------------------------------------------------------------
-module wheel_with_front_support(_angle_Z)
+module wheel_with_front_support(_angle_wheel)
 {
-    rotate([0, 0, _angle_Z]){
+    rotate([0, 0, _angle_wheel]){
         translate([0, -wheel_hub_small_front / 2 - 23, 0]) 
             rotate([90, 0, 0]){
                 wheel_with_break_disk(wheel_radius_front, wheel_thick, shaft_thick = 7, break_disk_radius = 80, wheel_hub_small_front);
@@ -278,7 +278,7 @@ module frame_front_with_wheels()
         wheel_with_front_support(-angle_wheel_2) ;
 
 // frame between wheels, front
-    translate ([-17, 0, wheel_radius_front -58])
+    translate ([0, 0, wheel_radius_front -58])
             rotate([0, castor_angle, 0])
             frame_front_with_direction_control()   ;
 }
@@ -311,6 +311,7 @@ module solar_bear_base()
                 frame_bottom(_thin = true)
                 ;
             
+            
 //rear frame
      translate([wheels_front_rear_distance + wheel_radius_rear + 31, -0, wheel_radius_front - 23])
               frame_rear();
@@ -335,10 +336,43 @@ module solar_bear_base()
                 pipe_15_15_1_5(350)
             ;
         
+// enforced front frame
+
+    translate([0, 0, wheel_radius_front + 500])
+        rotate([0, 0, -4.5])
+            rotate([0, 130, 0])
+                cylinder(r = 10, h = 780);
+                ;
+            
+    translate([0, 0, wheel_radius_front + 500])
+        rotate([0, 0, 4.5])
+            rotate([0, 130, 0])
+                cylinder(r = 10, h = 780);
+                ;
+
+// enforced rear frame
+
+    translate([wheels_front_rear_distance + 330, 0, wheel_radius_front + 500])
+        rotate([0, 0, -12.5])
+            rotate([0, -141, 0])
+                cylinder(r = 10, h = 665);
+                ;
+            
+    translate([wheels_front_rear_distance+ 330, 0, wheel_radius_front + 500])
+        rotate([0, 0, 12.5])
+            rotate([0, -141, 0])
+                cylinder(r = 10, h = 665);
+                ;
+                
+// top head protection
+translate([wing_support_dist_to - 12.5, 0, wheel_radius_front + 670])
+rotate([0, -90, 0])
+    head_protection()
+                ;
 
 //seat
     translate([human_pos_X + 700, -225, wheel_radius_front + 25])
-            //trike_seat(human_hip_angle)
+            trike_seat(human_hip_angle)
             ;
 
 // handle bar support on frame

@@ -9,7 +9,7 @@
 // License: MIT
 
 //---------------------------------------------------------------------------------------
-// last update: 2026.09.19
+// last update: 2026.10.23
 //---------------------------------------------------------------------------------------
 include <screws_nuts_washers_params.scad>
 //---------------------------------------------------------------------------------------
@@ -263,7 +263,7 @@ module pipe_wing_panel_suport(_length, top_cut_angle)
 module solar_wings_support(length_int, length_ext, top_cut_angle_int, top_cut_angle_ext)
 {
 // base support
-    difference() {
+    difference(){
         translate([40, 0, 0])
             rotate([0, 0, 90])
                 corner_30_30_3(80);
@@ -289,7 +289,6 @@ module solar_wings_support(length_int, length_ext, top_cut_angle_int, top_cut_an
         translate([7.5, -1.2, 12])
             mirror([0, 1 , 0])
             rotate([67.2, 0, 0])
-            //rotate([0, 0, 90])
                 pipe_wing_panel_suport(length_ext, top_cut_angle=top_cut_angle_ext)
                 ;
 
@@ -322,6 +321,18 @@ module handle_bar(length, arm_angle, arm_length)
             cylinder_1_2(arm_length);
 }
 //---------------------------------------------------------------------------------------
+module head_protection()
+{
+    difference(){
+        cylinder(r = 240, h = 25, center = true);
+        // make holed cylinder
+        cylinder(r = 215, h = 27, center = true);
+        //cut half
+        translate([-250, -250, -13])
+            cube([250, 500, 26]);
+    }
+}
+//---------------------------------------------------------------------------------------
 module chain_deviation()
 {
     cylinder(h = 40, r = 20);
@@ -337,6 +348,7 @@ module chain_deviation()
 //frame_front_wheel_connector(extension_length = 50, dist_to_bearing = 27);
 
 //pipe_wing_panel_suport(693, top_cut_angle = 37, top_dist_to_holes = 30);
-solar_wings_support(length_int = 660, length_ext = 580, top_cut_angle_int = 37, top_cut_angle_ext = 17);
+//solar_wings_support(length_int = 660, length_ext = 580, top_cut_angle_int = 37, top_cut_angle_ext = 17);
 
 //handle_bar(length = 800, arm_angle = 15, arm_length = 300);
+head_protection();

@@ -399,16 +399,16 @@ module solar_bear_base()
        
 // nose
     hull(){
-        translate([-300, 0, 200])
+        translate([-300, 0, 250])
             sphere(r = 1);
         
-        translate([-35, 490, 200])
+        translate([-10, 450, 240])
         sphere(r = 1);
         
-        translate([-35, -490, 200])
+        translate([-10, -450, 240])
         sphere(r = 1);
         
-        translate([-30, 0, 800])
+        translate([-10, 0, 800])
         sphere(r = 1);
     }                
 

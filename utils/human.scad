@@ -6,12 +6,12 @@
 // https://mihaioltean.github.io
 // License: MIT
 
-// last update 2026.07.01
+// last update 2026.12.06
 
 //---------------------------------------------------------------------------------------
 module human(hip_angle, shoulder_angle, elbow_angle, head_angle)
 {
-    color("blue"){
+    color("maroon"){
         // legs
         translate ([0, -100, 0]) {
             cylinder(h = 900, r = 50);
@@ -81,4 +81,4 @@ module human(hip_angle, shoulder_angle, elbow_angle, head_angle)
     }
 }
 //---------------------------------------------------------------------------------------
-human(hip_angle = 0, shoulder_angle = 90, elbow_angle = 90, head_angle = 20);
+human(hip_angle = 0, shoulder_angle = 90, elbow_angle = 90, head_angle = -10);

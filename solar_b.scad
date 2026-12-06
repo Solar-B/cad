@@ -9,8 +9,8 @@
 // License: MIT
 
 //---------------------------------------------------------------------------------------
-// Version: 28.4
-// last update: 2026.10.23.0
+// Version: 28.5
+// last update: 2026.12.06.0
 //---------------------------------------------------------------------------------------
 include <utils/screws_nuts_washers_params.scad>
 //---------------------------------------------------------------------------------------
@@ -78,7 +78,7 @@ handle_bar_length = 800;
 handle_bar_arm_height = 300;
 
 //---------------------------------------------------------------------------------------
-angle_direction_control = 0;
+angle_direction_control = 30;
 
 offset_wheel = 16.75;
 r = sqrt(155*155 + offset_wheel * offset_wheel);
@@ -338,36 +338,35 @@ module solar_bear_base()
         
 // enforced front frame
 
-    translate([0, 0, wheel_radius_front + 500])
-        rotate([0, 0, -4.5])
-            rotate([0, 130, 0])
-                cylinder(r = 10, h = 780);
+    translate([0, -625, wheel_radius_front - 90])
+        rotate([0, 0, 30.5])
+            rotate([0, 85.5, 0])
+                cylinder(r = 10, h = 1110);
                 ;
             
-    translate([0, 0, wheel_radius_front + 500])
-        rotate([0, 0, 4.5])
-            rotate([0, 130, 0])
-                cylinder(r = 10, h = 780);
+    translate([0, 625, wheel_radius_front - 90])
+        rotate([0, 0, -30.5])
+            rotate([0, 85.5, 0])
+                cylinder(r = 10, h = 1110);
                 ;
-
 // enforced rear frame
 
-    translate([wheels_front_rear_distance + 330, 0, wheel_radius_front + 500])
-        rotate([0, 0, -12.5])
-            rotate([0, -141, 0])
-                cylinder(r = 10, h = 665);
+    translate([wheels_front_rear_distance + 355, 20, wheel_radius_front + 480])
+        rotate([0, 0, -10])
+            rotate([0, -138, 0])
+                cylinder(r = 12.5, h = 660);
                 ;
             
-    translate([wheels_front_rear_distance+ 330, 0, wheel_radius_front + 500])
-        rotate([0, 0, 12.5])
-            rotate([0, -141, 0])
-                cylinder(r = 10, h = 665);
+    translate([wheels_front_rear_distance+ 355, -20, wheel_radius_front + 480])
+        rotate([0, 0, 10])
+            rotate([0, -138, 0])
+                cylinder(r = 12.5, h = 660);
                 ;
                 
 // top head protection
-translate([wing_support_dist_to - 12.5, 0, wheel_radius_front + 670])
-rotate([0, -90, 0])
-    head_protection()
+    translate([wing_support_dist_to - 12.5, 0, wheel_radius_front + 770])
+        rotate([0, -90, 0])
+            head_protection()
                 ;
 
 //seat
@@ -397,7 +396,7 @@ rotate([0, -90, 0])
                // color("black")cylinder (h = 320, r = 10)
                 ;
        
-/*       
+       
 // nose
     hull(){
         translate([-300, 0, 200])
@@ -412,7 +411,7 @@ rotate([0, -90, 0])
         translate([-30, 0, 800])
         sphere(r = 1);
     }                
-*/
+
 
 /*    
     // ackerman direction trace; //for debug only
@@ -474,10 +473,10 @@ module solar_bear_with_solar_panels_and_human()
         human(human_hip_angle, shoulder_angle = 0, elbow_angle = 45, head_angle = -20);
 }
 //---------------------------------------------------------------------------------------
-//solar_bear_with_solar_panels_and_human();
+solar_bear_with_solar_panels_and_human();
 
 //solar_bear_with_solar_panels();
-solar_bear_with_solar_panels_frame();
+//solar_bear_with_solar_panels_frame();
 
 //solar_bear_base();
 //solar_bear_base_with_human();
